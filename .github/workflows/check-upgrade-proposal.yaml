@@ -1,0 +1,67 @@
+name: Check upgrade proposal
+
+on:
+  pull_request:
+    paths:
+      - 'proposals/*/*/proposal.json'
+
+permissions: {}
+
+concurrency:
+  group: check-upgrade-proposal-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Validate upgrade proposal
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check upgrade proposals
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          IS_SAME_REPO: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+        run: |
+          mapfile -d '' -t files < <(
+            git diff -z --name-only --diff-filter=AM "${BASE_SHA}...${HEAD_SHA}" -- ':(glob)proposals/*/*/proposal.json'
+          )
+          wait "$!"
+          (( ${#files[@]} == 0 )) && exit 0
+
+          report="$(mktemp "${RUNNER_TEMP}/upgrade-report.XXXXXX.md")"
+          trap 'rm -f "$report"' EXIT
+
+          set +e
+          python3 .github/scripts/check_upgrade_proposal.py --out "$report" -- "${files[@]}"
+          status=$?
+          set -e
+
+          if [[ -s "$report" ]]; then
+            cat "$report" >> "$GITHUB_STEP_SUMMARY"
+            if [[ "$IS_SAME_REPO" == "true" ]]; then
+              comment_id="$(
+                gh api --paginate "repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/comments" \
+                  --jq '.[] | select(.user.type == "Bot" and (.body | contains("<!-- upgrade-proposal-check -->"))) | .id' \
+                  | head -n 1
+              )"
+              if [[ -n "$comment_id" ]]; then
+                gh api --method PATCH "repos/${GITHUB_REPOSITORY}/issues/comments/${comment_id}" -F "body=@${report}" >/dev/null
+              else
+                gh api --method POST "repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/comments" -F "body=@${report}" >/dev/null
+              fi
+            fi
+          fi
+          exit "$status"
