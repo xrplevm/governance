@@ -1,0 +1,20 @@
+{
+    "messages": [
+        {
+            "@type": "/cosmos.upgrade.v1beta1.MsgSoftwareUpgrade",
+            "authority": "ethm10d07y265gmmuvt4z0w9aw880jnsr700jpva843",
+            "plan": {
+                "name": "v12.0.0",
+                "info": "{\"binaries\":{\"linux/amd64\":\"https://github.com/xrplevm/node/releases/download/v12.0.0-rc.1/node_12.0.0-rc.1_Linux_amd64.tar.gz?checksum=sha256:664ddaf8db520dc39c7cc9ea2756bb5bf6bd4fe883ababbc0f4d41638d2f092d\",\"linux/arm64\":\"https://github.com/xrplevm/node/releases/download/v12.0.0-rc.1/node_12.0.0-rc.1_Linux_arm64.tar.gz?checksum=sha256:2a5b1fdc48bca02c7b51038b1ed3d016fbc628790f9b9f6f4cf16e2da36f63a2\",\"darwin/amd64\":\"https://github.com/xrplevm/node/releases/download/v12.0.0-rc.1/node_12.0.0-rc.1_Darwin_amd64.tar.gz?checksum=sha256:9c243f3a871af0850ca924b4f072440e64292480e782a2e4cfa423784422e94d\",\"darwin/arm64\":\"https://github.com/xrplevm/node/releases/download/v12.0.0-rc.1/node_12.0.0-rc.1_Darwin_arm64.tar.gz?checksum=sha256:df626e543ab43b3aed2bf1020a556d81ef0e676bf78ce1f3aab741dcdb9f0cb2\"}}",
+                "time": "0001-01-01T00:00:00Z",
+                "height": "4702700",
+                "upgraded_client_state": null
+            }
+        }
+    ],
+    "metadata": "ipfs://CID",
+    "deposit": "500000000000000000000axrp",
+    "title": "XRPL EVM v12.0.0 (rc.1): Fast Upgrade Module, Retired Modules Removal, and Security Hardening",
+    "summary": "This proposal schedules the XRPL EVM v12.0.0 network upgrade at block height 4,702,700. The upgrade deploys node release v12.0.0-rc.1, which adds x/fastupgrade, removes unused modules and precompiles (including x/params and ERC20 IBC middleware), restricts unused messages and requires active stake to vote in governance, and updates Cosmos EVM and CometBFT.",
+    "expedited": false
+}
