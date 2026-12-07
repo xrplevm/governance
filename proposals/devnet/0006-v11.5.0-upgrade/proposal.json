@@ -1,0 +1,20 @@
+{
+    "messages": [
+        {
+            "@type": "/cosmos.upgrade.v1beta1.MsgSoftwareUpgrade",
+            "authority": "ethm10d07y265gmmuvt4z0w9aw880jnsr700jpva843",
+            "plan": {
+                "name": "v11.5.0",
+                "info": "{\"binaries\":{\"linux/amd64\":\"https://github.com/xrplevm/node/releases/download/v11.5.0/node_11.5.0_Linux_amd64.tar.gz?checksum=sha256:29f9a0e7e3e2e72e680a84965c0e250a28658e856ec409f2dcc84d496cf50a7b\",\"linux/arm64\":\"https://github.com/xrplevm/node/releases/download/v11.5.0/node_11.5.0_Linux_arm64.tar.gz?checksum=sha256:c4bf2678c9392509e1e663b976bbe55b7ea9137ea0ce0df622691becb132561b\",\"darwin/amd64\":\"https://github.com/xrplevm/node/releases/download/v11.5.0/node_11.5.0_Darwin_amd64.tar.gz?checksum=sha256:69b6eaa0737b5b4ec68792c0c1d1e5eaf58253a0cb173667b38b89ec766e6700\",\"darwin/arm64\":\"https://github.com/xrplevm/node/releases/download/v11.5.0/node_11.5.0_Darwin_arm64.tar.gz?checksum=sha256:804dabc5d75bddf767224e475e651e8eb656facfdf36a2a756d4868c3a6398e2\"}}",
+                "time": "0001-01-01T00:00:00Z",
+                "height": "4697450",
+                "upgraded_client_state": null
+            }
+        }
+    ],
+    "metadata": "ipfs://CID",
+    "deposit": "500000000000000000000axrp",
+    "title": "XRPL EVM v11.5.0: Cosmos EVM Update",
+    "summary": "This proposal schedules the XRPL EVM v11.5.0 network upgrade at block height 4,697,450. The upgrade deploys node release v11.5.0, includes an update to Cosmos EVM.",
+    "expedited": false
+}
