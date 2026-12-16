@@ -1,0 +1,55 @@
+{
+    "messages": [
+        {
+            "@type": "/cosmos.gov.v1.MsgUpdateParams",
+            "authority": "ethm10d07y265gmmuvt4z0w9aw880jnsr700jpva843",
+            "params": {
+                "min_deposit": [
+                    {
+                        "denom": "axrp",
+                        "amount": "500000000000000000000"
+                    }
+                ],
+                "max_deposit_period": "172800s",
+                "voting_period": "600s",
+                "quorum": "0.667000000000000000",
+                "threshold": "0.667000000000000000",
+                "veto_threshold": "0.334000000000000000",
+                "min_initial_deposit_ratio": "1.000000000000000000",
+                "proposal_cancel_ratio": "0.000000000000000000",
+                "proposal_cancel_dest": "",
+                "expedited_voting_period": "300s",
+                "expedited_threshold": "0.800000000000000000",
+                "expedited_min_deposit": [
+                    {
+                        "denom": "axrp",
+                        "amount": "1000000000000000000000"
+                    }
+                ],
+                "burn_vote_quorum": false,
+                "burn_proposal_deposit_prevote": false,
+                "burn_vote_veto": true,
+                "min_deposit_ratio": "1.000000000000000000"
+            }
+        },
+        {
+            "@type": "/fastupgrade.MsgUpdateParams",
+            "authority": "ethm10d07y265gmmuvt4z0w9aw880jnsr700jpva843",
+            "params": {
+                "enabled": true,
+                "timelock_blocks": "20",
+                "postpone_blocks": "5",
+                "proposers": [
+                    "ethm1z4f0lx5t3mwxq9799nlefpz7v0s0t0eed7w3w8"
+                ],
+                "poll_interval_blocks": "5",
+                "allow_prereleases": true
+            }
+        }
+    ],
+    "metadata": "ipfs://CID",
+    "deposit": "500000000000000000000axrp",
+    "title": "Devnet: Tune Governance Voting Periods and Fast Upgrade Parameters",
+    "summary": "This proposal adjusts devnet governance and x/fastupgrade parameters to enable end-to-end fast upgrade testing. It extends gov voting_period from 5m to 10m and expedited_voting_period from 1m to 5m, keeping all other gov parameters unchanged. For x/fastupgrade, it lowers poll_interval_blocks from 50 to 5 (~27s), timelock_blocks from 325 to 20 (~1m47s), and postpone_blocks from 10 to 5 (~27s), enables allow_prereleases, and keeps the existing proposer.",
+    "expedited": false
+}
