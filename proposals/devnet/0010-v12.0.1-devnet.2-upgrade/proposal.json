@@ -1,0 +1,20 @@
+{
+    "messages": [
+        {
+            "@type": "/cosmos.upgrade.v1beta1.MsgSoftwareUpgrade",
+            "authority": "ethm10d07y265gmmuvt4z0w9aw880jnsr700jpva843",
+            "plan": {
+                "name": "v12.0.1-devnet.2",
+                "info": "{\"binaries\":{\"linux/amd64\":\"https://github.com/kpitapeersyst/node/releases/download/v12.0.1-devnet.2/node_12.0.1-devnet.2_Linux_amd64.tar.gz?checksum=sha256:55f6b55ec6b1359577cf8ab7f7d8d4f7e05711c0216edbec29a1f0601be67d77\"}}",
+                "time": "0001-01-01T00:00:00Z",
+                "height": "4877036",
+                "upgraded_client_state": null
+            }
+        }
+    ],
+    "metadata": "ipfs://CID",
+    "deposit": "500000000000000000000axrp",
+    "title": "Devnet: XRPL EVM v12.0.1-devnet.2 Fast Upgrade Test",
+    "summary": "This proposal schedules the XRPL EVM devnet upgrade to v12.0.1-devnet.2 at block height 4,877,036. The fast upgrade module can move the upgrade to an earlier block if the vote meets the governance requirements before the voting period ends.",
+    "expedited": false
+}
